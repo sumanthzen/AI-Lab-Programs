@@ -1,0 +1,193 @@
+
+import random
+
+# ---------------------------------------------------------
+# FUNCTION TO DISPLAY THE ENVIRONMENT
+# ---------------------------------------------------------
+
+def display_environment(status):
+    for room, condition in status.items():
+        if condition == 1:
+            print(f"Room {room}: Dirty")
+        else:
+            print(f"Room {room}: Clean")
+
+
+# ---------------------------------------------------------
+# FUNCTION TO MOVE BETWEEN ROOMS
+# ---------------------------------------------------------
+
+def other_room(current_room):
+    if current_room == "A":
+        return "B"
+    else:
+        return "A"
+
+
+# ---------------------------------------------------------
+# 1. SIMPLE REFLEX VACUUM AGENT
+# Dirty -> Suck
+# Clean -> Move to the other room
+# Executes for three perception-action cycles.
+# ---------------------------------------------------------
+
+def simple_reflex_vacuum_agent():
+
+    print("\n====== SIMPLE REFLEX VACUUM AGENT ======")
+
+    status = {
+        "A": random.randint(0, 1),
+        "B": random.randint(0, 1)
+    }
+
+    agent_location = random.choice(["A", "B"])
+    performance_cost = 0
+
+    print("\nInitial environment:")
+    display_environment(status)
+
+    print("Initial agent location: Room", agent_location)
+
+    for step in range(1, 4):
+
+        current_room = agent_location
+        percept_status = status[current_room]
+
+        print(f"\nStep {step}: Agent is in Room {current_room}")
+
+        if percept_status == 1:
+
+            print(f"Room {current_room} is Dirty.")
+            print("Action: Suck")
+
+            status[current_room] = 0
+            performance_cost += 1
+
+        else:
+
+            print(f"Room {current_room} is Clean.")
+
+            next_room = other_room(current_room)
+
+            print(f"Action: Move to Room {next_room}")
+
+            agent_location = next_room
+            performance_cost += 1
+
+        print("\nCurrent environment:")
+        display_environment(status)
+
+        print("Agent location: Room", agent_location)
+        print("Performance cost:", performance_cost)
+
+    print("\nSimple Reflex Agent finished.")
+
+    print("\nFinal environment:")
+    display_environment(status)
+
+    print("Total performance cost:", performance_cost)
+
+
+# ---------------------------------------------------------
+# 2. GOAL-BASED VACUUM AGENT
+# Goal: Both Room A and Room B must be clean.
+# Continues until both rooms are clean.
+# ---------------------------------------------------------
+
+def goal_based_vacuum_agent():
+
+    print("\n====== GOAL-BASED VACUUM AGENT ======")
+
+    status = {
+        "A": random.randint(0, 1),
+        "B": random.randint(0, 1)
+    }
+
+    agent_location = random.choice(["A", "B"])
+    performance_cost = 0
+
+    print("\nInitial environment:")
+    display_environment(status)
+
+    print("Initial agent location: Room", agent_location)
+
+    while status["A"] == 1 or status["B"] == 1:
+
+        current_room = agent_location
+
+        if status[current_room] == 1:
+
+            print(f"\nGoal evaluation: Room {current_room} is Dirty.")
+            print("Action: Suck")
+
+            status[current_room] = 0
+            performance_cost += 1
+
+        else:
+
+            next_room = other_room(current_room)
+
+            print(f"\nGoal evaluation: Room {current_room} is Clean.")
+            print(f"Navigating to Room {next_room}.")
+
+            agent_location = next_room
+            performance_cost += 1
+
+        print("\nCurrent environment:")
+        display_environment(status)
+
+        print("Agent location: Room", agent_location)
+        print("Performance cost:", performance_cost)
+
+    print("\nGoal reached: Both rooms are Clean.")
+
+    print("\nFinal environment:")
+    display_environment(status)
+
+    print("Total performance cost:", performance_cost)
+
+
+# ---------------------------------------------------------
+# MAIN MENU
+# ---------------------------------------------------------
+
+def main():
+
+    while True:
+
+        print("\n========== AI LAB PROGRAMS ==========")
+        print("1. Simple Reflex Vacuum Cleaner Agent")
+        print("2. Goal-Based Vacuum Cleaner Agent")
+        print("3. Run all vacuum cleaner agents")
+        print("4. Exit")
+
+        choice = input("\nEnter your choice (1-4): ").strip()
+
+        if choice == "1":
+
+            simple_reflex_vacuum_agent()
+
+        elif choice == "2":
+
+            goal_based_vacuum_agent()
+
+        elif choice == "3":
+
+            simple_reflex_vacuum_agent()
+            goal_based_vacuum_agent()
+
+        elif choice == "4":
+
+            print("\nProgram terminated.")
+            break
+
+        else:
+
+            print("\nInvalid choice. Please select a number from 1 to 4.")
+
+
+
+if __name__ == "__main__":
+    main()
+
+
